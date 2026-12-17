@@ -115,9 +115,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                QuickActionCard(title: "Add Expense", icon: Icons.add),
-                 QuickActionCard(title: "Add Income", icon: Icons.send),
-                  QuickActionCard(title: "More", icon: Icons.more_horiz),
+                QuickActionCard(title: "Add Expense", icon: Icons.add, onTap: () { 
+                  print("Add Expense");
+                 },),
+                 QuickActionCard(title: "Add Income", icon: Icons.send, onTap: () {
+                  print("Add Income");
+                   },),
+                  QuickActionCard(title: "More", icon: Icons.more_horiz, onTap: () {
+                    print("View List");
+                    },),
               ],
             ),
           ),
@@ -152,43 +158,49 @@ class QuickActionCard extends StatelessWidget {
     super.key,
     required this.title,
      required this.icon,
+      required this.onTap,
   });
 
   final String title;
   final IconData icon;
+  final GestureTapCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      
-      height: 80,
-      width: 100,
-      // alignment: Alignment.center,
-     
-      decoration: BoxDecoration(
-        color: Colors.grey.withOpacity(1),
-        borderRadius: BorderRadius.circular(20),
-        
-      ),
-      
-      child: Column(
-        
-        
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: Colors.white),
-          SizedBox(height:5),
-          Text(title, style: TextStyle(color: Colors.white)),
     
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        
+        height: 80,
+        width: 100,
+        // alignment: Alignment.center,
+       
+        decoration: BoxDecoration(
+          color: Colors.grey.withOpacity(1),
+          borderRadius: BorderRadius.circular(20),
+          
+        ),
+        
+        child: Column(
           
           
-    
-        ]
-    
-      ),
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, color: Colors.white),
+            SizedBox(height:5),
+            Text(title, style: TextStyle(color: Colors.white)),
       
-    
-    
+            
+            
+      
+          ]
+      
+        ),
+        
+      
+      
+      ),
     );
   }
 }
