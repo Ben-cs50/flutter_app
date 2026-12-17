@@ -2,9 +2,8 @@ import 'package:expensetracker/pages/analytics.dart';
 import 'package:flutter/material.dart';
 
 class DashboardScreen extends StatefulWidget {
-   DashboardScreen({super.key, 
-  this.balanceVisible = false});
-    bool balanceVisible = false;
+  DashboardScreen({super.key, this.balanceVisible = false});
+  bool balanceVisible = false;
 
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
@@ -13,14 +12,13 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
-   
     return Padding(
       padding: const EdgeInsets.only(left: 10, right: 10),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
 
         children: [
-           const SizedBox(height: 5),
+          const SizedBox(height: 5),
           Container(
             height: 180,
             width: MediaQuery.of(context).size.width,
@@ -38,7 +36,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   Row(
                     children: [
                       Text(
-                       widget.balanceVisible == true ? "KES 20,000" : "KES .....",
+                        widget.balanceVisible == true
+                            ? "KES 20,000"
+                            : "KES .....",
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 30,
@@ -47,13 +47,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ),
                       Spacer(),
                       GestureDetector(
-                        onTap: () { setState(() {
-                          widget.balanceVisible=!widget.balanceVisible;
-                        });
-                          
-                          
-                          },
-                        child: Icon(Icons.visibility_outlined, color: Colors.white),),
+                        onTap: () {
+                          setState(() {
+                            widget.balanceVisible = !widget.balanceVisible;
+                          });
+                        },
+                        child: Icon(
+                          Icons.visibility_outlined,
+                          color: Colors.white,
+                        ),
+                      ),
                       const SizedBox(width: 30),
                     ],
                   ),
@@ -111,44 +114,79 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
           // end of dashboard
           Padding(
-            padding: const EdgeInsets.only(left:2.0),
+            padding: const EdgeInsets.only(left: 2.0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                QuickActionCard(title: "Add Expense", icon: Icons.add, onTap: () { 
-                  print("Add Expense");
-                 },),
-                 QuickActionCard(title: "Add Income", icon: Icons.send, onTap: () {
-                  print("Add Income");
-                   },),
-                  QuickActionCard(title: "More", icon: Icons.more_horiz, onTap: () {
+                QuickActionCard(
+                  title: "Add Expense",
+                  icon: Icons.add,
+                  onTap: () {
+                    showModalBottomSheet<void>(
+                      // context and builder are
+                      // required properties in this widget
+                      context: context,
+                      builder: (BuildContext context) {
+                        // we set up a container inside which
+                        // we create center column and display text
+
+                        // Returning SizedBox instead of a Container
+                        // add form
+                        return SizedBox(
+                          height: 200,
+                          child: Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: const <Widget>[Text('GeeksforGeeks')],
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                    print("Add Expense");
+                  },
+                ),
+                QuickActionCard(
+                  title: "Add Income",
+                  icon: Icons.send,
+                  onTap: () {
+                    print("Add Income");
+                  },
+                ),
+                QuickActionCard(
+                  title: "More",
+                  icon: Icons.more_horiz,
+                  onTap: () {
                     print("View List");
-                    },),
+                  },
+                ),
               ],
             ),
           ),
           const SizedBox(height: 18),
 
-           Padding(
-             padding: const EdgeInsets.only(left:2.0),
-             child: Row(
+          Padding(
+            padding: const EdgeInsets.only(left: 2.0),
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text("Recent Activity", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize:18)),
+                Text(
+                  "Recent Activity",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                  ),
+                ),
                 Text("See all", style: TextStyle(color: Colors.white)),
-
-              ]
-                     
-             
-                     ),
-           ),
-              SizedBox(height: 220,child: InsightPage()),
+              ],
+            ),
+          ),
+          SizedBox(height: 220, child: InsightPage()),
 
           //end of actions
         ],
-        
       ),
-     
     );
   }
 }
@@ -157,8 +195,8 @@ class QuickActionCard extends StatelessWidget {
   const QuickActionCard({
     super.key,
     required this.title,
-     required this.icon,
-      required this.onTap,
+    required this.icon,
+    required this.onTap,
   });
 
   final String title;
@@ -167,39 +205,26 @@ class QuickActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        
         height: 80,
         width: 100,
+
         // alignment: Alignment.center,
-       
         decoration: BoxDecoration(
           color: Colors.grey.withOpacity(1),
           borderRadius: BorderRadius.circular(20),
-          
         ),
-        
+
         child: Column(
-          
-          
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(icon, color: Colors.white),
-            SizedBox(height:5),
+            SizedBox(height: 5),
             Text(title, style: TextStyle(color: Colors.white)),
-      
-            
-            
-      
-          ]
-      
+          ],
         ),
-        
-      
-      
       ),
     );
   }
